@@ -1,0 +1,105 @@
+{
+  "header": {
+    "title": "ऑपरेशन्स कंट्रोल",
+    "live": "लाइव अवलोकन · {{date}} · {{email}}",
+    "realtime": "रियल-टाइम"
+  },
+  "kpi": {
+    "totalEmployees": "कुल कर्मचारी",
+    "orgWide": "संगठन-व्यापी",
+    "visibleToYou": "आपको दृश्य",
+    "presentToday": "आज उपस्थित",
+    "marked": "{{count}} चिह्नित",
+    "lateToday": "आज देर से",
+    "pendingApprovals": "लंबित स्वीकृति",
+    "leavesPlusPermissions": "अवकाश + अनुमति",
+    "payrollMonth": "वेतन (इस माह)",
+    "processed": "{{count}} संसाधित"
+  },
+  "charts": {
+    "attendanceTrend": "उपस्थिति प्रवृत्ति",
+    "last14": "पिछले 14 दिन",
+    "lateShort": "देरी और शॉर्ट वर्क",
+    "last7": "पिछले 7 दिन"
+  },
+  "action": {
+    "title": "कार्य पैनल",
+    "pending": "{{count}} लंबित",
+    "leaveLine": "अवकाश · {{name}}",
+    "permissionLine": "अनुमति · {{name}}",
+    "lateMin": "{{min}}मि देर · {{date}}",
+    "employeeFallback": "कर्मचारी",
+    "actionFallback": "कार्य",
+    "nothing": "आपके लिए कुछ नहीं प्रतीक्षित। ✨"
+  },
+  "alerts": {
+    "title": "अलर्ट",
+    "repeatedLate": "बार-बार देरी",
+    "lateDays": "{{count}} देर के दिन",
+    "noRepeat": "कोई दोहराव नहीं",
+    "abscondRisk": "फ़रार जोखिम",
+    "absent7": "7 दिन में {{count}} अनुपस्थित",
+    "noRisk": "कोई जोखिम नहीं",
+    "lowPerformers": "कम प्रदर्शन",
+    "scoreLine": "स्कोर {{score}}",
+    "noBelowZero": "शून्य से नीचे कोई नहीं"
+  },
+  "leaderboard": {
+    "title": "शीर्ष प्रदर्शक",
+    "viewAll": "सभी देखें",
+    "noScores": "इस माह कोई स्कोर नहीं"
+  },
+  "finance": {
+    "title": "वित्तीय स्नैपशॉट",
+    "welfare": "एकत्र कल्याण कोष",
+    "welfareSub": "इस माह {{count}} प्रविष्टियाँ",
+    "advances": "जारी अग्रिम",
+    "advancesSub": "{{count}} फ़ाइल पर",
+    "payrollEstimate": "वेतन अनुमान",
+    "periodSub": "अवधि {{m}}/{{y}}",
+    "welfareBtn": "कल्याण",
+    "payrollBtn": "वेतन"
+  },
+  "profileSummary": {
+    "title": "प्रोफ़ाइल सारांश",
+    "role": "भूमिका",
+    "location": "स्थान",
+    "manager": "रिपोर्टिंग मैनेजर",
+    "shift": "सक्रिय शिफ्ट",
+    "noShift": "कोई सक्रिय शिफ्ट नहीं"
+  },
+  "personal": {
+    "title": "आपका स्नैपशॉट",
+    "notLinked": "आपका खाता अभी कर्मचारी से लिंक नहीं है।",
+    "myScore": "मेरा स्कोर (इस माह)",
+    "events": "{{count}} घटनाएँ",
+    "attendance30": "उपस्थिति (30 दिन)",
+    "absentCount": "{{count}} अनुपस्थित",
+    "openLeaves": "मेरे खुले अवकाश",
+    "leavesTotal": "कुल {{count}}",
+    "attendanceBtn": "उपस्थिति",
+    "leavesBtn": "अवकाश"
+  },
+  "employee": {
+    "title": "मेरा डैशबोर्ड",
+    "kpiPresent": "उपस्थित (30 दिन)",
+    "kpiPresentSub": "दिन उपस्थित",
+    "kpiLate": "देर के दिन (30)",
+    "kpiLateSub": "दिन देर से",
+    "kpiOpenLeaves": "खुले अवकाश",
+    "kpiOpenLeavesSub": "कुल {{total}}",
+    "kpiScore": "मेरा स्कोर",
+    "kpiScoreSub": "इस माह",
+    "trendTitle": "मेरी उपस्थिति",
+    "trendSub": "पिछले 14 दिन",
+    "lateShortTitle": "मेरी देरी और शॉर्ट वर्क",
+    "lateShortSub": "पिछले 7 दिन",
+    "permsTitle": "मेरी अनुमतियाँ",
+    "permsViewAll": "सभी देखें",
+    "permsEmpty": "पिछले 14 दिनों में कोई अनुमति नहीं",
+    "permsLine": "{{min}}मि देर · {{date}}",
+    "quickActions": "त्वरित कार्य",
+    "permissionsBtn": "अनुमतियाँ"
+  }
+}
+

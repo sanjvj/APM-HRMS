@@ -1,0 +1,1 @@
+ALTER TYPE public.disciplinary_level ADD VALUE IF NOT EXISTS 'L4';

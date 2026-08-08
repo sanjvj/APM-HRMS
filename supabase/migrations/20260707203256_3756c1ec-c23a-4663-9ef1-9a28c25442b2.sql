@@ -1,0 +1,1 @@
+CREATE POLICY "duty_roster_select_manager" ON public.duty_roster FOR SELECT USING (has_role(auth.uid(), 'MANAGER'::app_role));

@@ -1,0 +1,1 @@
+ALTER VIEW public.v_monthly_attendance_counters SET (security_invoker = true);

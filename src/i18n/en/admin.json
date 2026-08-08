@@ -1,0 +1,99 @@
+{
+  "title": "Admin settings",
+  "subtitle": "All values are stored in the database. Changes take effect immediately across the system.",
+  "tabs": {
+    "roles": "Roles & permissions",
+    "dropdowns": "Dropdown options",
+    "locations": "Locations",
+    "functions": "Business departments",
+    "attendance": "Attendance",
+    "leave": "Leave",
+    "payroll": "Payroll",
+    "disciplinary": "Disciplinary & leaderboard",
+    "devices": "Biometric devices"
+  },
+  "sections": {
+    "locations": {
+      "title": "Locations",
+      "description": "Add, edit, or deactivate branches and offices used across the HRMS."
+    },
+    "functions": {
+      "title": "Business departments",
+      "description": "Business departments employees can be assigned to."
+    },
+    "attendance": {
+      "title": "Attendance settings",
+      "description": "Late grace, fines, compounding and short-work rules."
+    },
+    "leave": {
+      "title": "Leave settings",
+      "description": "NR tiers, breathing periods, bonus configuration."
+    },
+    "payroll": {
+      "title": "Payroll & advances",
+      "description": "Daily rate divisor, fine rules, advance limits."
+    },
+    "disciplinary": {
+      "title": "Disciplinary & leaderboard",
+      "description": "L1/L2/L3 penalties, fines, and leaderboard point values."
+    }
+  },
+  "devices": {
+    "title": "Biometric devices",
+    "description": "Register a biometric reader at each outlet. Devices push punches to APM using their unique key; we match punches to employees by their APM code.",
+    "endpointLabel": "Ingest endpoint (configure on device)",
+    "endpointHint": "Devices POST JSON to this URL with header x-device-key: <issued key>. Body: { punches: [{ employee_code, punch_time, direction }] }.",
+    "add": "Register device",
+    "addTitle": "Register biometric device",
+    "addDesc": "We'll generate a one-time API key for this device. Save it now — it cannot be shown again.",
+    "create": "Generate key & register",
+    "cancel": "Cancel",
+    "done": "Done",
+    "empty": "No devices registered yet.",
+    "never": "Never",
+    "rotate": "Rotate key",
+    "delete": "Remove",
+    "copied": "Copied to clipboard",
+    "rotateConfirm": "Issue a new key for this device? The old key will stop working immediately.",
+    "deleteConfirm": "Remove this device? Punches already received are kept.",
+    "keyIssuedTitle": "Device API key",
+    "keyRotatedTitle": "New API key issued",
+    "keyIssuedDesc": "Copy this key into the device's cloud-push configuration now. We cannot show it again.",
+    "deviceKey": "API key",
+    "fields": {
+      "label": "Label",
+      "serial": "Serial number",
+      "location": "Outlet / Location",
+      "vendor": "Vendor",
+      "notes": "Notes"
+    },
+    "placeholders": {
+      "label": "T. Nagar — main entrance",
+      "location": "Select outlet"
+    },
+    "cols": {
+      "label": "Label",
+      "serial": "Serial",
+      "location": "Outlet",
+      "status": "Status",
+      "lastSeen": "Last seen",
+      "keyPrefix": "Key",
+      "actions": ""
+    },
+    "recentPunchesTitle": "Recent Punches",
+    "recentPunchesDesc": "Live feed of raw biometric punches received from registered devices. Updates automatically.",
+    "recentPunchesEmpty": "No recent biometric punches recorded.",
+    "punchCols": {
+      "time": "Time (IST)",
+      "device": "Device serial",
+      "code": "Employee code",
+      "employee": "Resolved employee",
+      "direction": "Direction",
+      "status": "Status"
+    },
+    "unmatched": "Unmatched",
+    "processed": "Processed",
+    "failed": "Failed",
+    "pending": "Pending"
+  }
+}

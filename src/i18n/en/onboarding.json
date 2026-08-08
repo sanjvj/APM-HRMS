@@ -1,0 +1,91 @@
+{
+  "title": "Onboarding",
+  "subtitle": "Complete documents, training videos and collect essentials to activate your account.",
+  "progress": {
+    "title": "Progress",
+    "documents": "Documents",
+    "videosQuiz": "Videos & quiz",
+    "essentials": "Essentials",
+    "rejected": "Rejected: {{reason}}",
+    "submit": "Submit for HR approval"
+  },
+  "tabs": {
+    "documents": "Documents",
+    "videosQuiz": "Videos & quiz",
+    "essentials": "Essentials"
+  },
+  "documents": {
+    "optional": "(optional)",
+    "notUploaded": "Not uploaded",
+    "uploading": "Uploading…",
+    "upload": "Upload",
+    "replace": "Replace",
+    "hrNote": "HR note: {{note}}"
+  },
+  "videos": {
+    "openVideo": "Open training video",
+    "passedScore": "Passed {{score}}%",
+    "attemptScore": "Attempt {{n}} · {{score}}%",
+    "retake": "Retake quiz",
+    "take": "Take quiz",
+    "noneConfigured": "No training videos configured yet.",
+    "quizTitle": "{{title}} — quiz",
+    "passed": "Passed",
+    "tryAgain": "Try again",
+    "scoreLine": "Score {{score}}% ({{correct}}/{{total}})"
+  },
+  "essentials": {
+    "issuedOn": "Issued {{date}}",
+    "pendingHR": "Pending HR"
+  },
+  "toasts": {
+    "unsupportedFile": "Unsupported file type",
+    "unsupportedFileDesc": "Please upload a PDF, PNG, JPG, or WEBP file.",
+    "fileTooLarge": "File too large",
+    "fileTooLargeDesc": "Maximum file size is 20MB.",
+    "replaced": "Replaced",
+    "uploaded": "Uploaded",
+    "willReview": "HR will review your document.",
+    "uploadFailed": "Upload failed",
+    "submitted": "Submitted",
+    "submittedDesc": "HR will review your onboarding.",
+    "couldNotSubmit": "Could not submit"
+  },
+  "admin": {
+    "title": "Onboarding — HR review",
+    "subtitle": "Review documents, issue essentials and approve onboarding.",
+    "configure": "Configure",
+    "table": {
+      "employee": "Employee",
+      "type": "Type",
+      "documents": "Documents",
+      "videos": "Videos",
+      "essentials": "Essentials",
+      "status": "Status",
+      "review": "Review"
+    },
+    "review": {
+      "header": "{{name}} — onboarding",
+      "documentsTitle": "Documents",
+      "noDocuments": "No documents uploaded.",
+      "essentialsTitle": "Essentials",
+      "markIssued": "Mark issued",
+      "markNotIssued": "Mark not issued",
+      "finalApproval": "Final approval",
+      "ready": "Ready: {{state}} · Status: {{status}}",
+      "rejectionReason": "Rejection reason (if rejecting)",
+      "approveOnboarding": "Approve onboarding",
+      "view": "View",
+      "approve": "Approve",
+      "reject": "Reject"
+    },
+    "toasts": {
+      "couldNotOpen": "Could not open file",
+      "reasonRequired": "Reason required",
+      "rejected": "Rejected",
+      "approved": "Approved",
+      "failed": "Failed",
+      "cannotApprove": "Cannot approve"
+    }
+  }
+}

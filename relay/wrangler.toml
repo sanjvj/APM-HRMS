@@ -1,0 +1,15 @@
+# ==============================================================================
+# Cloudflare Worker Configuration: eSSL ADMS Path Relay
+#
+# Usage note for eSSL / ZKTeco physical devices:
+# After running `wrangler deploy` in this folder, enter the resulting hostname
+# (e.g. essl-adms-relay.<subdomain>.workers.dev) as a bare hostname (no path,
+# no scheme, e.g. "essl-adms-relay.myorg.workers.dev") in the physical device's:
+#   Cloud Server Setting -> Server Address
+#   Server Port: 443
+#   Server Mode: ADMS
+# ==============================================================================
+
+name = "essladmsrelay"
+main = "worker.js"
+compatibility_date = "2024-04-01"

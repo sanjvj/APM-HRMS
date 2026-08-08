@@ -1,0 +1,14 @@
+{
+  "customizations": [
+    { "token": "APM color palette (--background, --foreground, --primary, --primary-glow, --accent, --secondary, --muted, --card, --card-2, --popover, --border, --input, --ring, --destructive)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "Brand hues (--oxblood, --oxblood-deep, --oxblood-light, --gold, --gold-bright, --gold-deep, --champagne, --ink, --ink-2, --ink-3)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "Sidebar tokens (--sidebar-background, --sidebar-foreground, --sidebar-primary, --sidebar-primary-foreground, --sidebar-accent, --sidebar-accent-foreground, --sidebar-border, --sidebar-ring)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "Bento surface tokens (--bento-bg, --bento-card, --bento-border, --bento-icon-bg, --panel-3, --line, --line-2, --faint, --raise)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "Status tokens (--status-approved, --status-approved-foreground, --status-neutral, --status-neutral-foreground, --pos, --pos-bg, --neg, --neg-bg, --info, --info-bg)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "CTA tokens (--cta, --cta-foreground, --cta-hover)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "Brand gradients and shadows (--brand-gradient, --shadow-brand and related elevation vars)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "Keyframes/animations (--animate-accordion-down, --animate-accordion-up, --animate-fade-in, --animate-apm-pop, --animate-apm-slide-in, --animate-loading-bar)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "Dark-mode overrides for the full token set", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "Tailwind v4 @theme color mappings (--color-* aliases for every semantic token)", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" }
+  ]
+}

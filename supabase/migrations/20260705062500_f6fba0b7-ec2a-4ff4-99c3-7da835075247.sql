@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.find_duplicate_face(uuid, double precision[], double precision) FROM PUBLIC, anon;

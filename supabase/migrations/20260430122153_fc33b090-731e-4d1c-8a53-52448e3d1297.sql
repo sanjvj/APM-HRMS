@@ -1,0 +1,1 @@
+REVOKE ALL ON FUNCTION public.would_create_cycle(uuid, uuid) FROM PUBLIC, anon, authenticated;

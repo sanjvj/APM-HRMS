@@ -1,0 +1,91 @@
+{
+  "title": "ऑनबोर्डिंग",
+  "subtitle": "दस्तावेज़, प्रशिक्षण वीडियो और आवश्यक सामान पूरा करके अपना खाता सक्रिय करें।",
+  "progress": {
+    "title": "प्रगति",
+    "documents": "दस्तावेज़",
+    "videosQuiz": "वीडियो और क्विज़",
+    "essentials": "आवश्यक",
+    "rejected": "अस्वीकृत: {{reason}}",
+    "submit": "HR स्वीकृति के लिए जमा करें"
+  },
+  "tabs": {
+    "documents": "दस्तावेज़",
+    "videosQuiz": "वीडियो और क्विज़",
+    "essentials": "आवश्यक"
+  },
+  "documents": {
+    "optional": "(वैकल्पिक)",
+    "notUploaded": "अपलोड नहीं",
+    "uploading": "अपलोड हो रहा है…",
+    "upload": "अपलोड",
+    "replace": "बदलें",
+    "hrNote": "HR नोट: {{note}}"
+  },
+  "videos": {
+    "openVideo": "प्रशिक्षण वीडियो खोलें",
+    "passedScore": "पास {{score}}%",
+    "attemptScore": "प्रयास {{n}} · {{score}}%",
+    "retake": "क्विज़ दोबारा",
+    "take": "क्विज़ दें",
+    "noneConfigured": "अभी कोई प्रशिक्षण वीडियो नहीं।",
+    "quizTitle": "{{title}} — क्विज़",
+    "passed": "पास",
+    "tryAgain": "फिर कोशिश",
+    "scoreLine": "स्कोर {{score}}% ({{correct}}/{{total}})"
+  },
+  "essentials": {
+    "issuedOn": "जारी {{date}}",
+    "pendingHR": "HR लंबित"
+  },
+  "toasts": {
+    "unsupportedFile": "असमर्थित फ़ाइल प्रकार",
+    "unsupportedFileDesc": "कृपया PDF, PNG, JPG या WEBP अपलोड करें।",
+    "fileTooLarge": "फ़ाइल बहुत बड़ी",
+    "fileTooLargeDesc": "अधिकतम फ़ाइल आकार 20MB।",
+    "replaced": "बदला",
+    "uploaded": "अपलोड",
+    "willReview": "HR आपके दस्तावेज़ की समीक्षा करेगा।",
+    "uploadFailed": "अपलोड विफल",
+    "submitted": "जमा",
+    "submittedDesc": "HR आपकी ऑनबोर्डिंग की समीक्षा करेगा।",
+    "couldNotSubmit": "जमा नहीं कर सके"
+  },
+  "admin": {
+    "title": "ऑनबोर्डिंग — HR समीक्षा",
+    "subtitle": "दस्तावेज़ों की समीक्षा करें, आवश्यक जारी करें और ऑनबोर्डिंग स्वीकृत करें।",
+    "configure": "कॉन्फ़िगर",
+    "table": {
+      "employee": "कर्मचारी",
+      "type": "प्रकार",
+      "documents": "दस्तावेज़",
+      "videos": "वीडियो",
+      "essentials": "आवश्यक",
+      "status": "स्थिति",
+      "review": "समीक्षा"
+    },
+    "review": {
+      "header": "{{name}} — ऑनबोर्डिंग",
+      "documentsTitle": "दस्तावेज़",
+      "noDocuments": "कोई दस्तावेज़ अपलोड नहीं।",
+      "essentialsTitle": "आवश्यक",
+      "markIssued": "जारी चिह्नित",
+      "markNotIssued": "जारी नहीं चिह्नित",
+      "finalApproval": "अंतिम स्वीकृति",
+      "ready": "तैयार: {{state}} · स्थिति: {{status}}",
+      "rejectionReason": "अस्वीकार का कारण (अस्वीकार करते समय)",
+      "approveOnboarding": "ऑनबोर्डिंग स्वीकृत",
+      "view": "देखें",
+      "approve": "स्वीकृत",
+      "reject": "अस्वीकार"
+    },
+    "toasts": {
+      "couldNotOpen": "फ़ाइल नहीं खोल सके",
+      "reasonRequired": "कारण आवश्यक",
+      "rejected": "अस्वीकृत",
+      "approved": "स्वीकृत",
+      "failed": "विफल",
+      "cannotApprove": "स्वीकृत नहीं कर सकते"
+    }
+  }
+}

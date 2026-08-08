@@ -1,0 +1,85 @@
+{
+  "title": "अवकाश",
+  "subtitle": "अवकाश अनुरोध आवेदन करें, समीक्षा करें और स्वीकृत करें। स्वीकृत अवकाश स्वतः उपस्थिति चिह्नित करते हैं।",
+  "applyLeave": "अवकाश के लिए आवेदन",
+  "scopes": {
+    "self": "मेरे अवकाश",
+    "team": "टीम अवकाश",
+    "all": "सभी अवकाश"
+  },
+  "filters": {
+    "from": "से",
+    "to": "तक",
+    "status": "स्थिति",
+    "allStatuses": "सभी स्थितियाँ"
+  },
+  "table": {
+    "employee": "कर्मचारी",
+    "type": "प्रकार",
+    "from": "से",
+    "to": "तक",
+    "days": "दिन",
+    "status": "स्थिति",
+    "actions": "कार्य",
+    "empty": "इस दृश्य में कोई अनुरोध नहीं।",
+    "approve": "स्वीकृत",
+    "reject": "अस्वीकार",
+    "cancel": "रद्द"
+  },
+  "prompts": {
+    "rejectionReason": "अस्वीकार का कारण (वैकल्पिक)",
+    "confirmCancel": "इस अवकाश अनुरोध को रद्द करें?"
+  },
+  "toasts": {
+    "approvedTitle": "अवकाश स्वीकृत",
+    "rejectedTitle": "अवकाश अस्वीकृत",
+    "approvedDesc": "{{count}} दिन के लिए उपस्थिति अपडेट",
+    "rejectedDesc": "कर्मचारी को सूचित कर दिया गया है।",
+    "couldNotUpdate": "अवकाश अपडेट नहीं कर सके",
+    "cancelled": "अवकाश रद्द",
+    "couldNotCancel": "रद्द नहीं कर सके"
+  },
+  "nr": {
+    "title": "NR हक़ और बोनस",
+    "subtitle": "NR (अनिवासी) कर्मचारी 180 (26 दिन) और 300 (52 दिन) कार्य दिवसों पर हक़ अवकाश अर्जित करते हैं। विश्राम अवधि और बिना स्वीकृत देर से वापसी अलग ट्रैक होती है।",
+    "nrEmployee": "NR कर्मचारी",
+    "allNrEmployees": "सभी दृश्य NR कर्मचारी",
+    "filterByEmployee": "कर्मचारी से फ़िल्टर",
+    "recompute": "पात्रता पुनर्गणना",
+    "recomputed": "पुनर्गणना — {{days}} दिन कार्य",
+    "cyclesTitle": "हक़ चक्र",
+    "cyclesEmpty": "अभी कोई चक्र नहीं। \"पात्रता पुनर्गणना\" चलाएं।",
+    "bonusesTitle": "वापसी बोनस",
+    "bonusesEmpty": "कोई बोनस निर्धारित नहीं।",
+    "table": {
+      "employee": "कर्मचारी",
+      "tier": "स्तर",
+      "state": "स्थिति",
+      "entitlement": "हक़",
+      "breathing": "विश्राम (उपयोग / अधि.)",
+      "leaveWindow": "अवकाश अवधि",
+      "actualReturn": "वास्तविक वापसी",
+      "appraisal": "मूल्यांकन",
+      "actions": "कार्य",
+      "milestone": "मील का पत्थर",
+      "bonusDays": "बोनस दिन",
+      "dueDate": "नियत तिथि",
+      "status": "स्थिति"
+    },
+    "appraisal": { "delayed": "विलंबित", "onTrack": "सही" },
+    "expectedReturn": "अपेक्षित वापसी: {{date}}",
+    "days": "{{count}} दिन",
+    "tierDays": "{{n}}दि",
+    "milestoneDays": "+{{n}} दिन",
+    "startLeave": "अवकाश शुरू",
+    "recordReturn": "वापसी दर्ज",
+    "markAbscond": "फ़रार चिह्नित",
+    "markPaid": "भुगतान चिह्नित",
+    "toasts": {
+      "leaveStarted": "अवकाश शुरू",
+      "returnRecorded": "वापसी दर्ज",
+      "abscondMarked": "फ़रार चिह्नित — बोनस रद्द",
+      "bonusPaid": "बोनस भुगतान चिह्नित"
+    }
+  }
+}

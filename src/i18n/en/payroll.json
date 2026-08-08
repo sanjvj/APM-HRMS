@@ -1,0 +1,79 @@
+{
+  "title": "Payroll",
+  "subtitle": "Monthly payroll runs and payslips. All calculations run on the server.",
+  "runPayroll": "Run payroll",
+  "filters": { "year": "Year", "month": "Month", "allMonths": "All months" },
+  "table": {
+    "employee": "Employee",
+    "period": "Period",
+    "gross": "Gross",
+    "deductions": "Deductions",
+    "net": "Net",
+    "status": "Status",
+    "processed": "Processed",
+    "actions": "Actions",
+    "view": "View",
+    "markPaid": "Mark paid",
+    "empty": "No payroll records yet for this period."
+  },
+  "toasts": {
+    "markedPaid": "Payroll marked as paid",
+    "couldNotMarkPaid": "Couldn't mark as paid"
+  },
+  "months": ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  "welfare": {
+    "title": "Staff welfare fund",
+    "subtitle": "Collected from fines, penalties, and forfeited salaries.",
+    "totalFund": "Total fund",
+    "entriesTitle": "Entries",
+    "empty": "No welfare entries for this period.",
+    "table": {
+      "employee": "Employee",
+      "source": "Source",
+      "period": "Period",
+      "amount": "Amount",
+      "notes": "Notes",
+      "when": "When"
+    },
+    "sources": {
+      "LATE": "Late",
+      "SHORT_WORK": "Short work",
+      "DISCIPLINARY": "Disciplinary",
+      "ABSCOND_FORFEIT": "Abscond forfeit",
+      "OTHER": "Other"
+    }
+  },
+  "advances": {
+    "title": "Salary advances",
+    "subtitle": "Request advances, attest peers, and track recovery.",
+    "newRequest": "New request",
+    "cardTitle": "Advances",
+    "empty": "No advances yet.",
+    "table": {
+      "employee": "Employee",
+      "attester": "Attester",
+      "amount": "Amount",
+      "recovered": "Recovered",
+      "status": "Status",
+      "created": "Created",
+      "actions": "Actions",
+      "approve": "Approve",
+      "reject": "Reject",
+      "cancel": "Cancel"
+    },
+    "dialog": {
+      "title": "Request salary advance",
+      "amount": "Amount (₹)",
+      "recoveryMonths": "Recovery months",
+      "attester": "Attester (peer)",
+      "pickPeer": "Pick a peer to attest",
+      "reason": "Reason",
+      "submit": "Submit request"
+    },
+    "toasts": {
+      "submitted": "Advance request submitted",
+      "couldNotSubmit": "Couldn't submit",
+      "declined": "Declined"
+    }
+  }
+}

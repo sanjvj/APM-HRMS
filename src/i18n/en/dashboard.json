@@ -1,0 +1,105 @@
+{
+  "header": {
+    "title": "Operations Control",
+    "live": "Live overview · {{date}} · {{email}}",
+    "realtime": "Real-time"
+  },
+  "kpi": {
+    "totalEmployees": "Total employees",
+    "orgWide": "Org-wide",
+    "visibleToYou": "Visible to you",
+    "presentToday": "Present today",
+    "marked": "{{count}} marked",
+    "lateToday": "Late today",
+    "pendingApprovals": "Pending approvals",
+    "leavesPlusPermissions": "Leaves + permissions",
+    "payrollMonth": "Payroll (this month)",
+    "processed": "{{count}} processed"
+  },
+  "charts": {
+    "attendanceTrend": "Attendance trend",
+    "last14": "Last 14 days",
+    "lateShort": "Late & short work",
+    "last7": "Last 7 days"
+  },
+  "action": {
+    "title": "Action panel",
+    "pending": "{{count}} pending",
+    "leaveLine": "Leave · {{name}}",
+    "permissionLine": "Permission · {{name}}",
+    "lateMin": "{{min}}m late · {{date}}",
+    "employeeFallback": "Employee",
+    "actionFallback": "Action",
+    "nothing": "Nothing waiting on you. ✨"
+  },
+  "alerts": {
+    "title": "Alerts",
+    "repeatedLate": "Repeated late",
+    "lateDays": "{{count}} late days",
+    "noRepeat": "No repeat offenders",
+    "abscondRisk": "Abscond risk",
+    "absent7": "{{count}} absent in 7 days",
+    "noRisk": "No risk flagged",
+    "lowPerformers": "Low performers",
+    "scoreLine": "Score {{score}}",
+    "noBelowZero": "No one below zero"
+  },
+  "leaderboard": {
+    "title": "Top performers",
+    "viewAll": "View all",
+    "noScores": "No scores yet for this month"
+  },
+  "finance": {
+    "title": "Financial snapshot",
+    "welfare": "Welfare fund collected",
+    "welfareSub": "{{count}} entries this month",
+    "advances": "Advances issued",
+    "advancesSub": "{{count}} on file",
+    "payrollEstimate": "Payroll estimate",
+    "periodSub": "Period {{m}}/{{y}}",
+    "welfareBtn": "Welfare",
+    "payrollBtn": "Payroll"
+  },
+  "profileSummary": {
+    "title": "Profile summary",
+    "role": "Role",
+    "location": "Location",
+    "manager": "Reporting manager",
+    "shift": "Active shift",
+    "noShift": "No active shift"
+  },
+  "personal": {
+    "title": "Your snapshot",
+    "notLinked": "Your account isn't linked to an employee yet.",
+    "myScore": "My score (this month)",
+    "events": "{{count}} events",
+    "attendance30": "Attendance (30 days)",
+    "absentCount": "{{count}} absent",
+    "openLeaves": "My open leaves",
+    "leavesTotal": "{{count}} total",
+    "attendanceBtn": "Attendance",
+    "leavesBtn": "Leaves"
+  },
+  "employee": {
+    "title": "My dashboard",
+    "kpiPresent": "PRESENT",
+    "kpiPresentSub": "days present",
+    "kpiLate": "LATE DAYS\u00a0",
+    "kpiLateSub": "days late",
+    "kpiOpenLeaves": "Open leaves",
+    "kpiOpenLeavesSub": "{{total}} total",
+    "kpiScore": "My score",
+    "kpiScoreSub": "This month",
+    "trendTitle": "My attendance",
+    "trendSub": "Last 14 days",
+    "lateShortTitle": "My late & short work",
+    "lateShortSub": "Last 7 days",
+    "permsTitle": "My permissions",
+    "permsViewAll": "View all",
+    "permsEmpty": "No permissions in the last 14 days",
+    "permsLine": "{{min}}m late · {{date}}",
+    "quickActions": "Quick actions",
+    "permissionsBtn": "Permissions"
+  }
+}
+

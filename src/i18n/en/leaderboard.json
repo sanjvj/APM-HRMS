@@ -1,0 +1,119 @@
+{
+  "title": "Leaderboard",
+  "subtitle": "System-calculated scores. Attendance, discipline, streaks and approved appreciations all factor in. All point values are configurable in system settings.",
+  "recompute": "Recompute",
+  "recomputed": "Recomputed {{n}} employees",
+  "filters": {
+    "year": "Year",
+    "view": "View",
+    "yearly": "Yearly",
+    "yourRank": "Your rank"
+  },
+  "ranking": "Ranking",
+  "table": {
+    "employee": "Employee",
+    "highlights": "Highlights",
+    "score": "Score",
+    "detail": "Detail",
+    "view": "View",
+    "empty": "No scores yet for this period."
+  },
+  "eventTypes": {
+    "FULL_ATTENDANCE": "Full attendance",
+    "ZERO_WARNINGS": "No warnings",
+    "APPRECIATION": "Appreciation",
+    "SAVED_LOSS": "Saved loss",
+    "STREAK_30": "30-day streak",
+    "STREAK_60": "60-day streak",
+    "STREAK_90": "90-day streak",
+    "LATE_NO_FINE": "Late (within grace)",
+    "LATE_FINE": "Late (with fine)",
+    "HALF_DAY_LOP": "Half-day LOP",
+    "FULL_DAY_LOP": "Full-day LOP / absent",
+    "PERMISSION_UNCOMP": "Uncompensated permission",
+    "LWI_FINE": "Leave Without Information",
+    "SHORT_WORK_PENALTY": "Short work (past buffer)",
+    "DISC_L1": "Disciplinary L1",
+    "DISC_L2": "Disciplinary L2",
+    "DISC_L3": "Disciplinary L3"
+  },
+  "badges": {
+    "title": "Badges",
+    "RISING_STAR": "Rising Star",
+    "GOLD_STAR": "Gold Star",
+    "earned": "Earned {{date}}",
+    "count": "×{{n}}",
+    "observation": {
+      "UNDER_OBSERVATION": "Under Observation",
+      "HIGH_RISK": "High Risk"
+    }
+  },
+  "activeRules": "Active rules — Full attendance: +{{fa}} · Zero warnings: +{{zw}} · Streaks: 30d +{{s30}}, 60d +{{s60}}, 90d +{{s90}} · Late {{ln}}/{{lf}} · LOP half {{hl}}, full {{fl}} · L1 {{l1}}, L2 {{l2}}, L3 {{l3}}",
+  "discipline": {
+    "title": "Discipline & appreciations",
+    "subtitle": "L1/L2/L3 logs feed the leaderboard automatically. Appreciations require dual approval before points are awarded.",
+    "tabs": {
+      "discipline": "Disciplinary",
+      "appreciation": "Appreciations"
+    },
+    "issue": "Issue disciplinary",
+    "issueDialog": {
+      "title": "Issue disciplinary log",
+      "employee": "Employee",
+      "selectEmployee": "Select employee",
+      "level": "Level",
+      "l1": "L1 — Verbal",
+      "l2": "L2 — Written (₹500 fine)",
+      "l3": "L3 — Final warning (admin only)",
+      "incidentDate": "Incident date",
+      "description": "Description",
+      "submit": "Issue",
+      "issued": "Disciplinary log issued"
+    },
+    "table": {
+      "date": "Date",
+      "employee": "Employee",
+      "level": "Level",
+      "description": "Description",
+      "fine": "Fine",
+      "actions": "Actions",
+      "view": "View",
+      "empty": "No disciplinary records."
+    },
+    "nominate": "Nominate",
+    "nominateDialog": {
+      "title": "Nominate for appreciation",
+      "hint": "Two distinct approvers required before points are awarded. Nominators cannot self-approve.",
+      "employee": "Employee",
+      "selectEmployee": "Select employee",
+      "category": "Category",
+      "appreciation": "Appreciation (+75)",
+      "savedLoss": "Saved loss (+100)",
+      "reason": "Reason",
+      "submit": "Submit nomination",
+      "submitted": "Submitted — awaiting dual approval"
+    },
+    "pending": "Pending nominations",
+    "approved": "Recently approved",
+    "approvalsCount": {
+      "zero": "0/2",
+      "one": "1/2 approved"
+    },
+    "approvalRecorded": "Approval recorded",
+    "rejected": "Rejected",
+    "appreciationTable": {
+      "employee": "Employee",
+      "category": "Category",
+      "reason": "Reason",
+      "approvals": "Approvals",
+      "actions": "Actions",
+      "approve": "Approve",
+      "reject": "Reject",
+      "view": "View",
+      "emptyPending": "Nothing pending.",
+      "emptyApproved": "No approved appreciations yet.",
+      "date": "Date",
+      "points": "Points"
+    }
+  }
+}

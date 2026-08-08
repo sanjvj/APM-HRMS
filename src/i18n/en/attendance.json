@@ -1,0 +1,42 @@
+{
+  "title": "Attendance",
+  "subtitle": "Daily attendance with status, lateness and fines computed from your shift & config rules.",
+  "configHint": "Late grace: {{grace}} min · Base fine: {{base}} (doubles each occurrence, capped at {{cap}}/mo) · Short-work buffer: {{buffer}}",
+  "recordAttendance": "Record attendance",
+  "filters": {
+    "from": "From",
+    "to": "To",
+    "employee": "Employee",
+    "allEmployees": "All visible employees",
+    "filterByEmployee": "Filter by employee"
+  },
+  "tabs": { "list": "List", "calendar": "Calendar" },
+  "table": {
+    "date": "Date",
+    "employee": "Employee",
+    "punchIn": "Punch in",
+    "punchOut": "Punch out",
+    "hours": "Hours",
+    "live": "Live",
+    "firstIn": "First in",
+    "lastOut": "Last out",
+    "inTime": "In-Office Time",
+    "breakTime": "Break",
+    "status": "Status",
+    "lateMin": "Late (min)",
+    "fine": "Fine",
+    "empty": "No attendance records in this range."
+  },
+  "permissions": {
+    "title": "Late permissions",
+    "subtitle": "Auto-created when an employee arrives between {{min}} and {{max}} minutes late. Must be compensated within the same month or the day becomes a half-day LOP.",
+    "compensated": "Compensated",
+    "yesOn": "Yes · {{date}}",
+    "no": "No",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "markCompensated": "Mark compensated",
+    "markedCompensated": "Marked compensated",
+    "empty": "No permissions in this range."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "title": "Leaves",
+  "subtitle": "Apply, review and approve leave requests. Approved leaves automatically mark attendance.",
+  "applyLeave": "Apply leave",
+  "scopes": {
+    "self": "My leaves",
+    "queue": "My approval queue",
+    "override": "MD override queue",
+    "team": "Team leaves",
+    "all": "All leaves",
+    "allReadOnly": "All (HR records)"
+  },
+
+  "filters": {
+    "from": "From",
+    "to": "To",
+    "status": "Status",
+    "allStatuses": "All statuses"
+  },
+  "table": {
+    "employee": "Employee",
+    "type": "Type",
+    "from": "From",
+    "to": "To",
+    "days": "Days",
+    "status": "Status",
+    "actions": "Actions",
+    "empty": "No leave requests in this view.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "cancel": "Cancel"
+  },
+  "prompts": {
+    "rejectionReason": "Reason for rejection (optional)",
+    "confirmCancel": "Cancel this leave request?",
+    "appealReason": "Why should this rejection be reconsidered? (sent to the next tier)"
+  },
+
+  "toasts": {
+    "approvedTitle": "Leave approved",
+    "rejectedTitle": "Leave rejected",
+    "approvedDesc": "Attendance updated for {{count}} day(s)",
+    "rejectedDesc": "The employee has been notified.",
+    "couldNotUpdate": "Couldn't update leave",
+    "cancelled": "Leave cancelled",
+    "couldNotCancel": "Couldn't cancel",
+    "appealed": "Appeal sent to the next tier",
+    "couldNotAppeal": "Couldn't submit appeal"
+  },
+
+  "nr": {
+    "title": "NR entitlements & bonuses",
+    "subtitle": "NR (Non-Resident) workers earn entitlement leave at 180 (26 days) and 300 (52 days) worked days. Breathing period and unapproved late returns are tracked separately and never mixed with entitlement leave.",
+    "nrEmployee": "NR employee",
+    "allNrEmployees": "All visible NR employees",
+    "filterByEmployee": "Filter by employee",
+    "recompute": "Recompute eligibility",
+    "recomputed": "Recomputed — worked {{days}} days",
+    "cyclesTitle": "Entitlement cycles",
+    "cyclesEmpty": "No cycles yet. Run \"Recompute eligibility\".",
+    "bonusesTitle": "Return bonuses",
+    "bonusesEmpty": "No bonuses scheduled.",
+    "table": {
+      "employee": "Employee",
+      "tier": "Tier",
+      "state": "State",
+      "entitlement": "Entitlement",
+      "breathing": "Breathing (used / max)",
+      "leaveWindow": "Leave window",
+      "actualReturn": "Actual return",
+      "appraisal": "Appraisal",
+      "actions": "Actions",
+      "milestone": "Milestone",
+      "bonusDays": "Bonus days",
+      "dueDate": "Due date",
+      "status": "Status"
+    },
+    "appraisal": { "delayed": "Delayed", "onTrack": "On track" },
+    "expectedReturn": "expected return: {{date}}",
+    "days": "{{count}} days",
+    "tierDays": "{{n}}d",
+    "milestoneDays": "+{{n}} days",
+    "startLeave": "Start leave",
+    "recordReturn": "Record return",
+    "markAbscond": "Mark abscond",
+    "markPaid": "Mark paid",
+    "toasts": {
+      "leaveStarted": "Leave started",
+      "returnRecorded": "Return recorded",
+      "abscondMarked": "Marked absconded — bonuses cancelled",
+      "bonusPaid": "Bonus marked paid"
+    }
+  }
+}

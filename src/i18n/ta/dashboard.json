@@ -1,0 +1,105 @@
+{
+  "header": {
+    "title": "செயல்பாட்டு கட்டுப்பாடு",
+    "live": "நேரடி கண்ணோட்டம் · {{date}} · {{email}}",
+    "realtime": "நேரடி"
+  },
+  "kpi": {
+    "totalEmployees": "மொத்த பணியாளர்கள்",
+    "orgWide": "நிறுவனம் முழுவதும்",
+    "visibleToYou": "உங்களுக்கு தெரியும்",
+    "presentToday": "இன்று வந்தவர்கள்",
+    "marked": "{{count}} குறிக்கப்பட்டது",
+    "lateToday": "இன்று தாமதம்",
+    "pendingApprovals": "நிலுவை ஒப்புதல்கள்",
+    "leavesPlusPermissions": "விடுமுறை + அனுமதி",
+    "payrollMonth": "ஊதியம் (இந்த மாதம்)",
+    "processed": "{{count}} செயலாக்கப்பட்டது"
+  },
+  "charts": {
+    "attendanceTrend": "வருகை போக்கு",
+    "last14": "கடந்த 14 நாட்கள்",
+    "lateShort": "தாமதம் & குறுகிய பணி",
+    "last7": "கடந்த 7 நாட்கள்"
+  },
+  "action": {
+    "title": "செயல் பலகம்",
+    "pending": "{{count}} நிலுவை",
+    "leaveLine": "விடுமுறை · {{name}}",
+    "permissionLine": "அனுமதி · {{name}}",
+    "lateMin": "{{min}}நிமி தாமதம் · {{date}}",
+    "employeeFallback": "பணியாளர்",
+    "actionFallback": "செயல்",
+    "nothing": "உங்களுக்காக எதுவும் காத்திருக்கவில்லை. ✨"
+  },
+  "alerts": {
+    "title": "எச்சரிக்கைகள்",
+    "repeatedLate": "மீண்டும் தாமதம்",
+    "lateDays": "{{count}} தாமத நாட்கள்",
+    "noRepeat": "மீண்டும் வரும் குற்றவாளிகள் இல்லை",
+    "abscondRisk": "தலைமறைவு ஆபத்து",
+    "absent7": "7 நாட்களில் {{count}} வரவில்லை",
+    "noRisk": "ஆபத்து இல்லை",
+    "lowPerformers": "குறைந்த செயல்திறன்",
+    "scoreLine": "மதிப்பெண் {{score}}",
+    "noBelowZero": "பூஜ்யத்திற்கு கீழ் யாரும் இல்லை"
+  },
+  "leaderboard": {
+    "title": "சிறந்த செயல்திறன்",
+    "viewAll": "அனைத்தும் பார்",
+    "noScores": "இந்த மாதம் மதிப்பெண்கள் இல்லை"
+  },
+  "finance": {
+    "title": "நிதி படம்",
+    "welfare": "சேகரிக்கப்பட்ட நல நிதி",
+    "welfareSub": "இந்த மாதம் {{count}} உள்ளீடுகள்",
+    "advances": "வழங்கப்பட்ட முன்பணம்",
+    "advancesSub": "{{count}} கோப்பில்",
+    "payrollEstimate": "ஊதிய மதிப்பீடு",
+    "periodSub": "காலம் {{m}}/{{y}}",
+    "welfareBtn": "நலன்",
+    "payrollBtn": "ஊதியம்"
+  },
+  "profileSummary": {
+    "title": "சுயவிவர சுருக்கம்",
+    "role": "பங்கு",
+    "location": "இடம்",
+    "manager": "மேலாளர்",
+    "shift": "செயலில் உள்ள பணிநேரம்",
+    "noShift": "செயலில் பணிநேரம் இல்லை"
+  },
+  "personal": {
+    "title": "உங்கள் படம்",
+    "notLinked": "உங்கள் கணக்கு இன்னும் பணியாளருடன் இணைக்கப்படவில்லை.",
+    "myScore": "என் மதிப்பெண் (இம்மாதம்)",
+    "events": "{{count}} நிகழ்வுகள்",
+    "attendance30": "வருகை (30 நாட்கள்)",
+    "absentCount": "{{count}} வரவில்லை",
+    "openLeaves": "திறந்த விடுமுறைகள்",
+    "leavesTotal": "மொத்தம் {{count}}",
+    "attendanceBtn": "வருகை",
+    "leavesBtn": "விடுமுறைகள்"
+  },
+  "employee": {
+    "title": "என் டாஷ்போர்டு",
+    "kpiPresent": "வந்தவை (30நா)",
+    "kpiPresentSub": "நாட்கள் வந்தது",
+    "kpiLate": "தாமத நாட்கள் (30)",
+    "kpiLateSub": "நாட்கள் தாமதம்",
+    "kpiOpenLeaves": "திறந்த விடுமுறைகள்",
+    "kpiOpenLeavesSub": "மொத்தம் {{total}}",
+    "kpiScore": "என் மதிப்பெண்",
+    "kpiScoreSub": "இம்மாதம்",
+    "trendTitle": "என் வருகை",
+    "trendSub": "கடந்த 14 நாட்கள்",
+    "lateShortTitle": "என் தாமதம் & குறுகிய பணி",
+    "lateShortSub": "கடந்த 7 நாட்கள்",
+    "permsTitle": "என் அனுமதிகள்",
+    "permsViewAll": "அனைத்தும் பார்",
+    "permsEmpty": "கடந்த 14 நாட்களில் அனுமதிகள் இல்லை",
+    "permsLine": "{{min}}நிமி தாமதம் · {{date}}",
+    "quickActions": "விரைவு செயல்கள்",
+    "permissionsBtn": "அனுமதிகள்"
+  }
+}
+

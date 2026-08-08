@@ -1,0 +1,42 @@
+{
+  "notFound": {
+    "code": "404",
+    "title": "Oops! Page not found",
+    "home": "Return to Home"
+  },
+  "unauthorized": {
+    "title": "Access denied",
+    "description": "You don't have permission to view this page in APM HRMS. If you believe this is a mistake, please contact your HR administrator.",
+    "goHome": "Go home",
+    "signOut": "Sign out"
+  },
+  "forgot": {
+    "asideTitle": "Reset your password",
+    "asideText": "Enter the email tied to your APM HRMS account and we'll send you a secure link to choose a new password.",
+    "title": "Forgot password",
+    "description": "We'll email you a link to reset it. Links expire after a short time for security.",
+    "email": "Work email",
+    "emailPlaceholder": "you@annapoornamithai.com",
+    "send": "Send reset link",
+    "remembered": "Remembered it?",
+    "back": "Back to sign in",
+    "sentTo": "If an account exists for <0>{{email}}</0>, a password reset link is on its way. Check your inbox (and spam folder)."
+  },
+  "reset": {
+    "asideTitle": "Choose a new password",
+    "asideText": "Pick something you haven't used elsewhere. We check against known data-breach lists to keep your account safe.",
+    "title": "Reset password",
+    "description": "Set a new password for your APM HRMS account.",
+    "verifying": "Verifying reset link…",
+    "expired": "This reset link is invalid or has expired. Request a new one to continue.",
+    "requestNew": "Request a new link",
+    "back": "Back to sign in",
+    "newPassword": "New password",
+    "confirm": "Confirm new password",
+    "show": "Show password",
+    "hide": "Hide password",
+    "noMatch": "Passwords don't match.",
+    "update": "Update password",
+    "updated": "Password updated. Please sign in with your new password."
+  }
+}

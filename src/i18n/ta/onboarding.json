@@ -1,0 +1,91 @@
+{
+  "title": "ஆரம்பப்பணி",
+  "subtitle": "ஆவணங்கள், பயிற்சி வீடியோக்கள் மற்றும் அத்தியாவசியங்களை முடித்து உங்கள் கணக்கை செயல்படுத்துங்கள்.",
+  "progress": {
+    "title": "முன்னேற்றம்",
+    "documents": "ஆவணங்கள்",
+    "videosQuiz": "வீடியோ & வினா",
+    "essentials": "அத்தியாவசியங்கள்",
+    "rejected": "நிராகரிக்கப்பட்டது: {{reason}}",
+    "submit": "HR ஒப்புதலுக்கு சமர்ப்பி"
+  },
+  "tabs": {
+    "documents": "ஆவணங்கள்",
+    "videosQuiz": "வீடியோ & வினா",
+    "essentials": "அத்தியாவசியங்கள்"
+  },
+  "documents": {
+    "optional": "(விருப்பம்)",
+    "notUploaded": "பதிவேற்றப்படவில்லை",
+    "uploading": "பதிவேற்றுகிறது…",
+    "upload": "பதிவேற்று",
+    "replace": "மாற்று",
+    "hrNote": "HR குறிப்பு: {{note}}"
+  },
+  "videos": {
+    "openVideo": "பயிற்சி வீடியோவைத் திற",
+    "passedScore": "தேர்ச்சி {{score}}%",
+    "attemptScore": "முயற்சி {{n}} · {{score}}%",
+    "retake": "வினாவை மீண்டும் எடு",
+    "take": "வினா எடு",
+    "noneConfigured": "பயிற்சி வீடியோக்கள் இல்லை.",
+    "quizTitle": "{{title}} — வினா",
+    "passed": "தேர்ச்சி",
+    "tryAgain": "மீண்டும் முயற்சி",
+    "scoreLine": "மதிப்பெண் {{score}}% ({{correct}}/{{total}})"
+  },
+  "essentials": {
+    "issuedOn": "வழங்கப்பட்டது {{date}}",
+    "pendingHR": "HR நிலுவை"
+  },
+  "toasts": {
+    "unsupportedFile": "ஆதரிக்கப்படாத கோப்பு வகை",
+    "unsupportedFileDesc": "PDF, PNG, JPG அல்லது WEBP கோப்பை பதிவேற்றவும்.",
+    "fileTooLarge": "கோப்பு பெரியது",
+    "fileTooLargeDesc": "அதிகபட்ச கோப்பு அளவு 20MB.",
+    "replaced": "மாற்றப்பட்டது",
+    "uploaded": "பதிவேற்றப்பட்டது",
+    "willReview": "HR உங்கள் ஆவணத்தை மதிப்பாய்வு செய்யும்.",
+    "uploadFailed": "பதிவேற்றம் தோல்வி",
+    "submitted": "சமர்ப்பிக்கப்பட்டது",
+    "submittedDesc": "HR உங்கள் ஆரம்பப்பணியை மதிப்பாய்வு செய்யும்.",
+    "couldNotSubmit": "சமர்ப்பிக்க முடியவில்லை"
+  },
+  "admin": {
+    "title": "ஆரம்பப்பணி — HR மதிப்பாய்வு",
+    "subtitle": "ஆவணங்களை மதிப்பாய்வு செய், அத்தியாவசியங்களை வழங்கு, ஒப்புதல் அளி.",
+    "configure": "கட்டமை",
+    "table": {
+      "employee": "பணியாளர்",
+      "type": "வகை",
+      "documents": "ஆவணங்கள்",
+      "videos": "வீடியோக்கள்",
+      "essentials": "அத்தியாவசியங்கள்",
+      "status": "நிலை",
+      "review": "மதிப்பாய்வு"
+    },
+    "review": {
+      "header": "{{name}} — ஆரம்பப்பணி",
+      "documentsTitle": "ஆவணங்கள்",
+      "noDocuments": "ஆவணங்கள் பதிவேற்றப்படவில்லை.",
+      "essentialsTitle": "அத்தியாவசியங்கள்",
+      "markIssued": "வழங்கியது குறி",
+      "markNotIssued": "வழங்காதது குறி",
+      "finalApproval": "இறுதி ஒப்புதல்",
+      "ready": "தயார்: {{state}} · நிலை: {{status}}",
+      "rejectionReason": "நிராகரிப்பதற்கான காரணம் (நிராகரிக்கையில்)",
+      "approveOnboarding": "ஆரம்பப்பணியை ஒப்புதல்",
+      "view": "பார்",
+      "approve": "ஒப்புதல்",
+      "reject": "நிராகரி"
+    },
+    "toasts": {
+      "couldNotOpen": "கோப்பைத் திறக்க முடியவில்லை",
+      "reasonRequired": "காரணம் தேவை",
+      "rejected": "நிராகரிக்கப்பட்டது",
+      "approved": "ஒப்புதல்",
+      "failed": "தோல்வி",
+      "cannotApprove": "ஒப்புதல் அளிக்க முடியாது"
+    }
+  }
+}

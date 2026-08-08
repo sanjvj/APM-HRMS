@@ -1,0 +1,291 @@
+{
+  "page": {
+    "title": "System SOP",
+    "subtitle": "Standard Operating Procedures for the APM HRMS — step-by-step instructions for every operation you can perform, scoped to your role.",
+    "loading": "Loading…",
+    "emptyState": "No SOP sections available for your role.",
+    "stepByStep": "Step-by-step",
+    "notesTitle": "Notes & gotchas",
+    "whoLabel": "Who:",
+    "whereLabel": "Where:"
+  },
+  "sections": {
+    "admin": {
+      "label": "Admin Operations",
+      "description": "Platform-wide configuration, master data, payroll cycles, and oversight performed by MD / MANAGER.",
+      "topics": {
+        "config": {
+          "title": "System configuration",
+          "summary": "Tune the global rules that drive attendance fines, late grace, payroll formulas, and dropdown enums for the whole organisation.",
+          "whoCanDo": "MD, MANAGER",
+          "navigation": "Sidebar → Admin Settings → System Configuration tab",
+          "steps": [
+            { "label": "Open Admin Settings", "detail": "Click Admin Settings in the left sidebar. The page loads tabs for System Config, Master Data, Role Permissions, and Onboarding." },
+            { "label": "Pick the System Configuration tab", "detail": "Each row is a single config key (e.g. attendance.late_grace_minutes, fine.base_paise, fine.cap_monthly_paise, attendance.shortwork_buffer_minutes)." },
+            { "label": "Edit the value inline", "detail": "Numeric keys accept integers (minutes / paise). Money is stored in paise — to set ₹100, enter 10000." },
+            { "label": "Click Save on the row", "detail": "The change is written through the system-config API and audit-logged. New values take effect immediately for subsequent attendance / payroll computations." },
+            { "label": "Verify on Attendance page", "detail": "Open Attendance — the helper banner at the top shows the live grace, base fine, cap, and buffer values pulled from config." }
+          ],
+          "notes": [
+            "Never edit config directly in the database — always use this UI so the audit log stays consistent.",
+            "Changing fine.base_paise or fine.cap_monthly_paise affects future calculations only; previously locked months are not recomputed."
+          ]
+        },
+        "master": {
+          "title": "Master data seeding",
+          "summary": "Maintain locations, business departments, shifts, role permissions, and dropdown enum options (roles, employment status, employment type).",
+          "whoCanDo": "MD, MANAGER",
+          "navigation": "Sidebar → Admin Settings → Master Data tab",
+          "steps": [
+            { "label": "Open Master Data tab", "detail": "Sections render for Locations, Business Departments, Shifts, and Enum Options (app_role, employment_status, employment_type)." },
+            { "label": "Add a new row", "detail": "Click + Add inside the relevant section, fill code + label (and shift timing where applicable), then Save." },
+            { "label": "Edit an existing row", "detail": "Click the pencil icon, change values, then Save. Changes propagate to every <OptionsSelect> across the app (no hardcoded options exist anywhere)." },
+            { "label": "Deactivate instead of delete", "detail": "Use the Active toggle to retire an option without breaking historical references. Hard delete only when nothing references the row." },
+            { "label": "Manage role permissions", "detail": "In the Role Permissions sub-tab pick a role, then toggle module-level permissions. This drives UI visibility — RLS in the database is still the source of truth." }
+          ],
+          "notes": [
+            "Employment type enum is fixed to NR / R at the DB level — adding new values requires a migration.",
+            "Adding a new app_role here only adds the dropdown option; granting it to a user still requires updating user_roles."
+          ]
+        },
+        "onboarding": {
+          "title": "Onboarding approvals",
+          "summary": "Review documents submitted by new joiners, verify identity proofs, and convert pending profiles into active employees.",
+          "whoCanDo": "MD, MANAGER",
+          "navigation": "Sidebar → Onboarding → Admin tab",
+          "steps": [
+            { "label": "Open Onboarding → Admin", "detail": "The queue lists every employee with onboarding_status ≠ COMPLETED, with a progress bar per joiner." },
+            { "label": "Click a joiner row", "detail": "The drawer shows submitted documents (Aadhaar, PAN, bank, address proof, photo) with preview thumbnails from the onboarding-docs storage bucket." },
+            { "label": "Verify each document", "detail": "Open each file, confirm it matches the employee profile, then click Approve or Request Re-upload with a comment." },
+            { "label": "Link auth user (if separate signup)", "detail": "If the employee signed up after HR created the record, click Link User and pick the matching auth account (auto-suggested by email)." },
+            { "label": "Mark onboarding complete", "detail": "Once all required documents are approved, click Complete Onboarding. The employee is then released from the OnboardingGate and can access the full app." }
+          ],
+          "notes": [
+            "Auto-link by email runs at signup — manual linking is only needed if emails differ.",
+            "Rejecting a document automatically notifies the employee (email + in-app banner once notifications ship)."
+          ]
+        },
+        "payroll": {
+          "title": "Payroll processing",
+          "summary": "End-to-end monthly cycle: lock attendance → run payroll → review payslips → mark paid.",
+          "whoCanDo": "MD, MANAGER",
+          "navigation": "Sidebar → Payroll",
+          "steps": [
+            { "label": "Confirm attendance is clean", "detail": "On the last working day of the month, open Attendance, filter by the month, and resolve any missing punches, pending permissions, or unapproved leave." },
+            { "label": "Lock the month", "detail": "On the Payroll page click Lock Attendance for {Month-Year}. After lock, no attendance edits are possible for that month without an admin unlock." },
+            { "label": "Run Process Payroll", "detail": "Click Process Payroll → confirm month. The payroll-admin edge function computes earnings, deductions, advance recoveries, fines, and LOP for every active employee, then writes payroll_records in DRAFT." },
+            { "label": "Review draft payslips", "detail": "Open each payslip via the eye icon. Verify gross, deductions, advance recovery line, fines, and net pay. Use the Recalculate button on a single row if you fixed an upstream issue." },
+            { "label": "Mark Processed", "detail": "When the batch is correct, click Mark All Processed. Employees can now view their payslips." },
+            { "label": "Mark Paid after disbursal", "detail": "After bank transfer, click Mark Paid on the batch (or per row). This is what triggers advance.recovered_paise updates and welfare ledger entries." }
+          ],
+          "notes": [
+            "Money is stored as BIGINT paise — the UI converts via paiseToRupees(). Never enter rupee values directly into DB fields.",
+            "Once a month is in PAID state, only MD can reopen it, and the action is audit-logged."
+          ]
+        },
+        "advances-admin": {
+          "title": "Salary advance approvals",
+          "summary": "Two-step approval flow for employee salary advances: attester → admin → disbursal → automatic monthly recovery.",
+          "whoCanDo": "MD, MANAGER (admin step); chosen attester (attester step)",
+          "navigation": "Sidebar → Advances",
+          "steps": [
+            { "label": "Open Advances page", "detail": "Filter by status REQUESTED or ATTESTER_APPROVED to find items needing action." },
+            { "label": "Attester approves first", "detail": "The named attester opens the request, reviews reason + amount + recovery months, then clicks Approve (or Reject with reason)." },
+            { "label": "Admin approves", "detail": "After attester approval, an admin reviews and clicks Approve. Status moves to ADMIN_APPROVED, then ACTIVE once disbursed_at is set." },
+            { "label": "Disburse outside the app", "detail": "Pay the employee via bank, then set Disbursed in the action menu to record disbursed_at." },
+            { "label": "Automatic recovery", "detail": "On each Mark Paid in payroll, per_month_paise is deducted from net pay and added to recovered_paise until the full amount_paise is recovered, at which point status flips to RECOVERED." }
+          ],
+          "notes": [
+            "If the employee exits before full recovery and fallback_to_attester is true, the residual amount becomes the attester's liability (FALLBACK_TO_ATTESTER status).",
+            "Reject only with a clear reason — it is surfaced to the employee and saved in rejected_reason."
+          ]
+        },
+        "audit": {
+          "title": "Audit logging",
+          "summary": "Every privileged mutation (role changes, payroll lock/unlock, advance approvals, onboarding completion) writes to audit_logs.",
+          "whoCanDo": "MD (read), all admin actions auto-write",
+          "navigation": "Audit log viewer (via DB / future Admin → Audit tab)",
+          "steps": [
+            { "label": "Trigger source", "detail": "SECURITY DEFINER functions and edge functions are the only writers. Client code never writes audit_logs directly." },
+            { "label": "What gets logged", "detail": "actor user_id, action verb, target table + row, before/after JSON snapshot, and timestamp (UTC, displayed in IST)." },
+            { "label": "How to investigate an incident", "detail": "Filter by target employee_id or by action (e.g. PAYROLL_UNLOCK, ROLE_GRANT, ADVANCE_APPROVE) and export the filtered view." }
+          ],
+          "notes": [
+            "audit_logs is read-only for everyone except service role — there is no UI to delete rows."
+          ]
+        }
+      }
+    },
+    "manager": {
+      "label": "Manager Operations",
+      "description": "Day-to-day supervision tasks for MANAGER and HR — leave approvals, attendance oversight, discipline, and leaderboard.",
+      "topics": {
+        "leaves": {
+          "title": "Leave approvals",
+          "summary": "Approve or reject leave requests from direct and indirect reports (anyone in your downstream reporting tree).",
+          "whoCanDo": "MANAGER (own tree), MANAGER / MD (all)",
+          "navigation": "Sidebar → Leaves → Pending tab",
+          "steps": [
+            { "label": "Open Leaves", "detail": "The Pending tab lists requests where status = PENDING and the employee is within manages_employee(your_uid, …)." },
+            { "label": "Click a row", "detail": "The detail drawer shows dates, leave type, day count (paise-free, in days), reason, and current leave balance for that employee." },
+            { "label": "Approve", "detail": "Click Approve. A trigger validates the transition (PENDING → APPROVED) and the employee is notified. Their leave balance is decremented on payroll run, not on approval." },
+            { "label": "Reject with reason", "detail": "Click Reject, enter a short note, then confirm. The employee sees the note in their Leaves list." },
+            { "label": "Handle overlaps", "detail": "If the request overlaps an existing approved leave or holiday, the drawer flags it — resolve manually with the employee before approving." }
+          ],
+          "notes": [
+            "You cannot approve your own leave request even if you have manager role — the DB trigger blocks self-approval.",
+            "Status transitions REJECTED / CANCELLED / WITHDRAWN are terminal — they cannot be flipped back without an admin reopen."
+          ]
+        },
+        "attendance": {
+          "title": "Attendance tracking",
+          "summary": "Monitor punches, lateness, fines, and late permissions for your reporting tree.",
+          "whoCanDo": "MANAGER (own tree), MANAGER / MD (all)",
+          "navigation": "Sidebar → Attendance",
+          "steps": [
+            { "label": "Pick date range + employee filter", "detail": "Default range is current month. Use the employee dropdown (scoped to your tree) to drill into one person." },
+            { "label": "Review List or Calendar view", "detail": "List shows date, punches, status, lateness in minutes, and fine. Calendar shows colour-coded status per day." },
+            { "label": "Handle missing punches", "detail": "If an employee forgot to punch, request HR (admin) to add a manual entry via Record Attendance — managers cannot insert raw punches." },
+            { "label": "Approve / reject late permissions", "detail": "On the Late Permissions section, mark Compensated once the employee makes up the missed minutes within the same month — otherwise the system converts it to a half-day LOP." }
+          ],
+          "notes": [
+            "Late grace and fine config is set in Admin Settings; the helper banner shows the live values.",
+            "Fines double per occurrence in a month and are capped at the monthly cap."
+          ]
+        },
+        "discipline": {
+          "title": "Disciplinary logging",
+          "summary": "Record warnings, memos, and disciplinary actions against an employee with a severity level.",
+          "whoCanDo": "MANAGER (own tree), MANAGER / MD (all)",
+          "navigation": "Sidebar → Leaderboard → Disciplinary & Appreciations",
+          "steps": [
+            { "label": "Open the Disciplinary tab", "detail": "Existing entries are listed with date, severity (LOW / MEDIUM / HIGH), and notes." },
+            { "label": "Click + New Entry", "detail": "Select employee (scoped to your tree), pick category (Disciplinary), severity, date, and write a clear description of the incident." },
+            { "label": "Attach context", "detail": "Reference attendance dates, leave dates, or other facts in the notes — entries become part of the employee record." },
+            { "label": "Save", "detail": "Entry is timestamped and visible to the employee, their managers, and admins. Edits are tracked." }
+          ],
+          "notes": [
+            "Use Appreciations (positive entries) for the same flow — they award points on the leaderboard.",
+            "Severity HIGH entries are surfaced in HR reviews and may trigger fines per company policy."
+          ]
+        },
+        "leaderboard": {
+          "title": "Leaderboard management",
+          "summary": "Award appreciation points, track streaks, and review the team's standing.",
+          "whoCanDo": "MANAGER (own tree), MANAGER / MD (all)",
+          "navigation": "Sidebar → Leaderboard",
+          "steps": [
+            { "label": "Open Leaderboard", "detail": "The board ranks employees by total points across the current period (month / quarter)." },
+            { "label": "Add an appreciation", "detail": "Click + Award Points → pick employee, points, and a short citation. Points are added to their running total and shown on their profile." },
+            { "label": "Review streaks", "detail": "Streaks (consecutive on-time days, zero-leave months) are computed automatically from attendance — no manual entry needed." },
+            { "label": "Period reset", "detail": "Each month the leaderboard rolls over; historical totals remain accessible from the period selector." }
+          ],
+          "notes": [
+            "Awarding points is audit-logged with actor + reason — do not use it for personal recognition outside the company policy."
+          ]
+        }
+      }
+    },
+    "employee": {
+      "label": "Employee Operations",
+      "description": "Self-service tasks available to every signed-in employee.",
+      "topics": {
+        "mark-attendance": {
+          "title": "Marking daily attendance",
+          "summary": "Punch in at start of shift, punch out at end. The system computes lateness, fine, and short-work automatically.",
+          "whoCanDo": "All employees",
+          "navigation": "Sidebar → Attendance (or the office biometric device)",
+          "steps": [
+            { "label": "At start of shift", "detail": "Open Attendance → click Punch In. The current timestamp (IST) is recorded as your in-time." },
+            { "label": "If you arrive late", "detail": "Between the configured grace and the late-permission window, a Late Permission record is auto-created. You must make up the missed minutes the same month to avoid a half-day LOP." },
+            { "label": "At end of shift", "detail": "Click Punch Out. The system computes total minutes worked, subtracts the short-work buffer, and decides PRESENT / LATE / HALF_DAY / WFH." },
+            { "label": "Forgot to punch?", "detail": "Notify your manager — only HR/Admin can insert a manual entry via Record Attendance, with a reason logged in audit_logs." },
+            { "label": "Review monthly", "detail": "Use the date filter to confirm all days are correctly marked before payroll lock." }
+          ],
+          "notes": [
+            "Times are stored in UTC and displayed in Asia/Kolkata.",
+            "Repeated lateness in the same month doubles your fine each occurrence, capped at the monthly cap."
+          ]
+        },
+        "apply-leave": {
+          "title": "Applying for leaves",
+          "summary": "Submit a leave request with dates, type, and reason. Status is visible until your manager acts.",
+          "whoCanDo": "All employees",
+          "navigation": "Sidebar → Leaves → Apply Leave",
+          "steps": [
+            { "label": "Open Apply Leave", "detail": "Click Apply Leave (top-right of the Leaves page)." },
+            { "label": "Pick leave type", "detail": "Options come from system config (Casual, Sick, Earned, NR Entitlement, LOP, etc.). Your remaining balance is shown next to each type." },
+            { "label": "Pick start and end dates", "detail": "Half-day toggle is available for single-day leave. Overlaps with holidays are auto-flagged." },
+            { "label": "Write a clear reason", "detail": "Especially for Sick / Emergency leave, attach context. Your manager sees this verbatim." },
+            { "label": "Submit", "detail": "Status is PENDING. You can withdraw it any time before approval — after that, contact your manager." }
+          ],
+          "notes": [
+            "Leave balance is deducted on payroll run, not on approval — so an approved leave can still be cancelled before lock.",
+            "If you are an NR (non-rotating) employee, your annual entitlement is shown on the NR Entitlements page."
+          ]
+        },
+        "payslips": {
+          "title": "Viewing payslips",
+          "summary": "Download monthly payslips with earnings, deductions, advance recovery, fines, and net pay.",
+          "whoCanDo": "All employees (their own only)",
+          "navigation": "Sidebar → Payroll",
+          "steps": [
+            { "label": "Open Payroll", "detail": "You see only your own payroll_records, filtered to PROCESSED and PAID statuses." },
+            { "label": "Click the eye icon", "detail": "The payslip dialog shows gross salary, fixed deductions (PF / PT / ESI if applicable), leave LOP, fine, advance recovery, and net pay." },
+            { "label": "Download PDF", "detail": "Click Download to save a PDF copy for your records / bank loan applications." },
+            { "label": "Raise a query", "detail": "If anything looks wrong, contact HR with the payslip month — do NOT modify any field." }
+          ],
+          "notes": [
+            "DRAFT payslips are not visible to you — only PROCESSED and PAID.",
+            "All amounts are shown in rupees but stored as paise internally."
+          ]
+        },
+        "profile-docs": {
+          "title": "Updating profile documents",
+          "summary": "Keep KYC, address, and bank documents current. Uploads go to a private storage bucket scoped to your user folder.",
+          "whoCanDo": "All employees (own folder only)",
+          "navigation": "Sidebar → Employees → your profile → Documents",
+          "steps": [
+            { "label": "Open your profile", "detail": "From the topbar avatar → View Profile, or via Employees if you have permission." },
+            { "label": "Go to the Documents tab", "detail": "Existing files are listed with type, uploaded-on date, and a preview link." },
+            { "label": "Upload a new version", "detail": "Click Upload, pick the document type (Aadhaar / PAN / Bank / Address proof), then choose the file. Files are stored under onboarding-docs/{your_user_id}/…" },
+            { "label": "Verify it appears", "detail": "The new file replaces the previous version of the same type. HR is notified for re-verification if you change a previously-approved document." }
+          ],
+          "notes": [
+            "Storage RLS scopes uploads to your own folder — you cannot read or write into another user's folder.",
+            "Supported types: PDF, JPG, PNG (max 5 MB). Large scans should be compressed before upload."
+          ]
+        },
+        "advance-request": {
+          "title": "Requesting a salary advance",
+          "summary": "Request an advance against future salary, with a named attester and a recovery plan in months.",
+          "whoCanDo": "All employees",
+          "navigation": "Sidebar → Advances → Request Advance",
+          "steps": [
+            { "label": "Open Request Advance", "detail": "Click the Request Advance button at the top of the Advances page." },
+            { "label": "Enter amount and reason", "detail": "Amount is in rupees (converted to paise on save). Be specific in the reason — it goes to your attester and admin." },
+            { "label": "Pick an attester", "detail": "Choose a senior colleague (typically your manager or department head) who will vouch for the request as the first approver." },
+            { "label": "Set recovery months", "detail": "Choose how many months to spread the recovery over. per_month_paise = amount / months and will be deducted from each future payroll until fully recovered." },
+            { "label": "Submit and track", "detail": "Status starts as REQUESTED. Watch it move through ATTESTER_APPROVED → ADMIN_APPROVED → ACTIVE → RECOVERED." }
+          ],
+          "notes": [
+            "You can cancel a request while it is still in REQUESTED or ATTESTER_APPROVED state.",
+            "If you leave the company before recovery is complete, the residual amount may fall back to your attester (fallback_to_attester)."
+          ]
+        },
+        "password": {
+          "title": "Changing your password",
+          "summary": "Update your sign-in password from inside the app.",
+          "whoCanDo": "All employees",
+          "navigation": "Topbar → avatar menu → Change password",
+          "steps": [
+            { "label": "Open Change Password", "detail": "Click your avatar (top-right) → Change password." },
+            { "label": "Enter current and new password", "detail": "The strength meter must hit at least 'Good' before Submit enables." },
+            { "label": "Submit", "detail": "On success you stay signed in on this device but are signed out elsewhere." },
+            { "label": "Forgot your current password?", "detail": "Sign out → Forgot Password → enter email → follow the reset link." }
+          ]
+        }
+      }
+    }
+  }
+}

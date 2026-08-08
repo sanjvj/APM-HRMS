@@ -1,0 +1,8 @@
+project_id = "dvgyupnkkddiajtpjwme"
+
+[functions.face-kiosk]
+verify_jwt = false
+
+[functions.biometric-ingest]
+verify_jwt = false
+
